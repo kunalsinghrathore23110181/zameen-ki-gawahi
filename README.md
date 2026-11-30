@@ -29,7 +29,8 @@ Then open **http://localhost:3000** in **Chrome or Edge** and allow the micropho
 - Browsers only allow the microphone on `localhost` or `https://`. Use `http://localhost:3000`, not an IP address.
 - Without Docker: `npm install` then `npm start` (Node 18 or newer).
 
-**Live link (optional):** _add your Render URL here_ · **Demo video:** _add your YouTube link here_
+**Live link (optional):** https://zameen-ki-gawahi.onrender.com/ · 
+**Demo video:**https://youtu.be/Y0AMjrK-M4Q
 
 ---
 
