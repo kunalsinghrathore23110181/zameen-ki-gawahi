@@ -1,0 +1,26 @@
+# Start with:  docker compose up --build
+# Then open:   http://localhost:3000  (use Chrome or Edge for voice)
+# No keys are needed. Optional keys can be put in a .env file (see .env.example).
+services:
+  app:
+    build: .
+    image: zameen-ki-gawahi:latest
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v3}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-priya}
+      SARVAM_TRANSLATE_MODEL: ${SARVAM_TRANSLATE_MODEL:-mayura:v1}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-150}
+    volumes:
+      - gawahi-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  gawahi-data:

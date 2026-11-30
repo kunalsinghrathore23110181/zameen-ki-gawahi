@@ -1,0 +1,18 @@
+# Render Blueprint for the optional live link (free web service, built from the Dockerfile).
+services:
+  - type: web
+    name: zameen-ki-gawahi
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: RATE_LIMIT_PER_HOUR
+        value: "150"
